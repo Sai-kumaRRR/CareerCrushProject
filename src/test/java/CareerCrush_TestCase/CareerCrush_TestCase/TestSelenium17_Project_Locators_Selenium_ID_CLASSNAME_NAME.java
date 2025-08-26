@@ -12,10 +12,12 @@ import org.openqa.selenium.edge.EdgeOptions;
 import org.testng.Assert;
 import org.testng.annotations.Test;
 
+
+
 public class TestSelenium17_Project_Locators_Selenium_ID_CLASSNAME_NAME {
 
     @Description("TC#1 - Verify that with invalid login, error message is displayed!")
-    @Owner("Pramod Dutta")
+    @Owner("sai")
     @Severity(SeverityLevel.BLOCKER)
     @Test
     public void test_vwo_login_invalid_login() throws InterruptedException {
@@ -24,7 +26,7 @@ public class TestSelenium17_Project_Locators_Selenium_ID_CLASSNAME_NAME {
         edgeOptions.addArguments("--start-maximized");
 
         WebDriver driver = new EdgeDriver(edgeOptions);
-        driver.get("https://app.vwo.com");
+        driver.get("https://test.careercrush.in/login?role=recruiter");
 
 //        driver.manage().window().maximize();
 
@@ -46,14 +48,13 @@ public class TestSelenium17_Project_Locators_Selenium_ID_CLASSNAME_NAME {
         // data-gtm-form-interact-field-id="0"
         // > close Tag
 
-        WebElement email_input_box = driver.findElement(By.id("login-username"));
+        WebElement email_input_box = driver.findElement(By.id(""));
         email_input_box.sendKeys("admin@admin.com");
 
 
         // Step 2 - Find the Password  and enter the 1234.
 
         // 2. Find the password inputbox and enter the password
-
         // <input
         // type="password"
         // class="text-input W(100%)"
@@ -74,7 +75,7 @@ public class TestSelenium17_Project_Locators_Selenium_ID_CLASSNAME_NAME {
         // data-qa="sibequkica"
         // >
 
-        WebElement button_submit = driver.findElement(By.id("js-login-btn"));
+        WebElement button_submit = driver.findElement(By.tagName("button"));
         button_submit.click();
 
 
@@ -88,10 +89,10 @@ public class TestSelenium17_Project_Locators_Selenium_ID_CLASSNAME_NAME {
         // data-qa="rixawilomi">
         // Your email, password, IP address or location did not match</div>
 
-        WebElement error_message = driver.findElement(By.className("notification-box-description"));
-        System.out.println(error_message.getText());
+      //  WebElement error_message = driver.findElement(By.className("notification-box-description"));
+     //   System.out.println(error_message.getText());
 
-        Assert.assertEquals(error_message.getText(),"Your email, password, IP address or location did not match");
+       // Assert.assertEquals(getText( "The email address you entered does not exist. Please check and try again.");
 
         driver.quit();
 

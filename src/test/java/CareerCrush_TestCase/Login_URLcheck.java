@@ -1,4 +1,4 @@
-package CareerCrush_test;
+package CareerCrush_TestCase;
 
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
@@ -10,7 +10,7 @@ class Lab02_ActionClass {
     public static void main(String[] args) {
 
         WebDriver driver = new EdgeDriver();
-        String URL = "https://test.careercrush.in/login?role=mentor";
+        String URL = "https://test.careercrush.in/";
         driver.get(URL);
         driver.manage().window().maximize();
 
